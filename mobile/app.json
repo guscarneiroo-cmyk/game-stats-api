@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "dota-stats-mobile",
+    "slug": "dota-stats-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "android": {
+      "package": "com.gustavo.dotastatsmobile",
+      "usesCleartextTraffic": true
+    }
+  }
+}
