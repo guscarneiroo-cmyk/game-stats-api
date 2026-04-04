@@ -1,6 +1,6 @@
 package com.example.game_stats_api.controller.dota;
 
-import com.example.game_stats_api.model.dota.MatchDetailDto;
+import com.example.game_stats_api.model.dota.steam.MatchDetailDto;
 import com.example.game_stats_api.model.dota.MatchSummaryDto;
 import com.example.game_stats_api.service.dota.DotaMatchService;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -42,23 +42,14 @@ public class DotaMatchController {
         return ResponseEntity.ok(dotaMatchService.getMatchHistory(accountId, heroId, count));
     }
 
-    @GetMapping("/live")
-    @Operation(
-            summary = "Partidas profissionais ao vivo",
-            description = "Retorna as partidas de ligas profissionais acontecendo ao vivo neste momento."
-    )
-    public ResponseEntity<JsonNode> getLiveLeagueGames() {
-        return ResponseEntity.ok(dotaMatchService.getLiveLeagueGames());
-    }
-
-    @GetMapping("/{matchId}")
-    @Operation(
-            summary = "Detalhes de uma partida",
-            description = "Retorna os detalhes completos de uma partida incluindo todos os 10 jogadores, itens, KDA, GPM e XPM."
-    )
-    public ResponseEntity<MatchDetailDto> getMatchDetails(
-            @Parameter(description = "ID único da partida (ex: 8136456789)", required = true)
-            @PathVariable Long matchId) {
-        return ResponseEntity.ok(dotaMatchService.getMatchDetails(matchId));
-    }
+//    @GetMapping("/{matchId}")
+//    @Operation(
+//            summary = "Detalhes de uma partida",
+//            description = "Retorna os detalhes completos de uma partida incluindo todos os 10 jogadores, itens, KDA, GPM e XPM."
+//    )
+//    public ResponseEntity<MatchDetailDto> getMatchDetails(
+//            @Parameter(description = "ID único da partida (ex: 8136456789)", required = true)
+//            @PathVariable Long matchId) {
+//        return ResponseEntity.ok(dotaMatchService.getMatchDetails(matchId));
+//    }
 }

@@ -1,13 +1,18 @@
 package com.example.game_stats_api.model.dota;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
 @Data
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class MatchSummaryDto {
 
     @JsonProperty("match_id")
     private Long matchId;
+
+    @JsonProperty("match_seq_num")
+    private Long matchSeqNum;
 
     @JsonProperty("hero_id")
     private Integer heroId;

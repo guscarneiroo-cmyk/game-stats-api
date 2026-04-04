@@ -1,11 +1,13 @@
-package com.example.game_stats_api.model.dota;
+package com.example.game_stats_api.model.dota.steam;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
 import java.util.List;
 
 @Data
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class MatchDetailDto {
 
     @JsonProperty("match_id")
@@ -66,6 +68,7 @@ public class MatchDetailDto {
     private List<MatchPlayerDto> players;
 
     @Data
+    @JsonIgnoreProperties(ignoreUnknown = true)
     public static class MatchPlayerDto {
 
         @JsonProperty("account_id")
