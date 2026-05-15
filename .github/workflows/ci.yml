@@ -1,0 +1,52 @@
+# ============================================================
+# CI: Integração Contínua (Build + Testes)
+# ============================================================
+# Roda em:
+#   - Qualquer push em branches com prefixo "feature/"
+#   - Pull Requests para as branches: develop, homol, main
+#
+# Objetivo: Garantir que o código compila e os testes passam
+#           ANTES de qualquer merge. Não faz deploy.
+# ============================================================
+
+name: CI - Build e Testes
+
+on:
+  push:
+    branches:
+      - 'feature/**'  # Qualquer branch que comece com feature/
+  pull_request:
+    branches:
+      - develop
+      - homol
+      - main
+
+jobs:
+  build-and-test:
+    name: 🔨 Build e Testes
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Faz checkout do código
+      - name: 📥 Checkout do código
+        uses: actions/checkout@v4
+
+      # 2. Configura o Java 21 (mesma versão do pom.xml)
+      - name: ☕ Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'  # Eclipse Temurin (OpenJDK confiável)
+          cache: 'maven'           # Cache automático do ~/.m2 — acelera builds futuros
+
+      # 3. Torna o Maven Wrapper executável (necessário no Linux)
+      - name: 🔑 Permissão do Maven Wrapper
+        run: chmod +x mvnw
+        working-directory: backend
+
+      # 4. Compila e executa os testes
+      #    - O perfil "test" carrega application-test.properties com chave fake da Steam
+      #    - Assim o CI não precisa da STEAM_API_KEY real para rodar os testes
+      - name: 🧪 Executar testes
+        run: ./mvnw verify -Dspring.profiles.active=test
+        working-directory: backend
